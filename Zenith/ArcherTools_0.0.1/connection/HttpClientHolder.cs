@@ -213,6 +213,11 @@ namespace ArcherTools_0._0._1.connection
 
                 SessionToken = obj?.GetProperty("sessionToken").GetString();
 
+                // The server requires the session token in this header on zenith/* endpoints.
+                httpClient.DefaultRequestHeaders.Remove("X-Session-Token");
+                if (!string.IsNullOrEmpty(SessionToken))
+                    httpClient.DefaultRequestHeaders.Add("X-Session-Token", SessionToken);
+
                 return response.StatusCode;
             }
             try

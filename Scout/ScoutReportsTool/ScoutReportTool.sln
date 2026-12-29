@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scout", "ArcherReportsTool\Scout.csproj", "{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScoutProfiles", "..\ScoutProfiles\ScoutSharedReports\ScoutProfiles.csproj", "{7539C7EE-C19E-045E-66C2-178284FAC369}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Debug|x64.ActiveCfg = Debug|x64
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Debug|x64.Build.0 = Debug|x64
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Release|x64.ActiveCfg = Release|x64
+		{20692FF6-5949-4AC5-B186-4BD53A5DE3B9}.Release|x64.Build.0 = Release|x64
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Debug|x64.ActiveCfg = Debug|x64
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Debug|x64.Build.0 = Debug|x64
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Release|x64.ActiveCfg = Release|x64
+		{7539C7EE-C19E-045E-66C2-178284FAC369}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {13304C55-12A3-44F1-ACF3-46B67CADE428}
+	EndGlobalSection
+EndGlobal
