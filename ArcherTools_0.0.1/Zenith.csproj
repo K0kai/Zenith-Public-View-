@@ -1,0 +1,411 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>ArcherTools_0._0._1</RootNamespace>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>AnyCPU;x64</Platforms>
+  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	 <AssemblyTitle>Zenith $(Version)</AssemblyTitle>
+	 <Description>Automation tool</Description>
+	 <Company>Kokai</Company>
+	 <Product>Zenith</Product>
+	 <Version>0.3.0</Version>
+	 <FileVersion>0.3.0.6</FileVersion>
+	 <AssemblyVersion>0.3.0.6</AssemblyVersion>
+	 <OutputPath>bin\Release\Zenith\</OutputPath>
+	 <ApplicationIcon>img\ico\exo_icon.ico</ApplicationIcon>
+ </PropertyGroup>
+
+
+	<ItemGroup>
+	  <None Remove="audio\e_sexta_feira.wav" />
+	  <None Remove="audio\sisyphus.wav" />
+	  <None Remove="audio\the_glorious_evolution.wav" />
+	  <None Remove="audio\thinking_ordis.wav" />
+	  <None Remove="audio\viktor_nation.wav" />
+	  <None Remove="audio\welcome_operator.wav" />
+	  <None Remove="img\find\defaultcfg.png" />
+	  <None Remove="img\find\edit.png" />
+	  <None Remove="img\find\item_search.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\activities\activities.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\activities\receipt_processing-receipt_search.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\activities\receipt_processing.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\icons\clone_item-icon.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\icons\item_cfg-icon.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\icons\item_mtn-icon.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\icons\item_status-icon.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\inquiry\inquiry-item_search.png" />
+	  <None Remove="img\find\powerhouse\buttons\upper_tab\inquiry\inquiry.png" />
+	  <None Remove="img\find\powerhouse\errors\item-exists.png" />
+	  <None Remove="img\find\powerhouse\windows\general\general-window_close.png" />
+	  <None Remove="img\find\powerhouse\windows\item_configuration\clone_item_cfg-window.png" />
+	  <None Remove="img\find\powerhouse\windows\item_configuration\item_cfg-window.png" />
+	  <None Remove="img\find\powerhouse\windows\item_maintenance\item_mtn-apparel.png" />
+	  <None Remove="img\find\powerhouse\windows\item_maintenance\item_mtn-apparel_activated.png" />
+	  <None Remove="img\find\powerhouse\windows\item_search\item_search-item.png" />
+	  <None Remove="img\find\powerhouse\windows\item_search\item_search-owner.png" />
+	  <None Remove="img\find\powerhouse\windows\item_search\item_search.png" />
+	  <None Remove="img\find\powerhouse\windows\item_status\item_status-contents.png" />
+	  <None Remove="img\find\powerhouse\windows\item_status\item_status-contents_activated.png" />
+	  <None Remove="img\find\powerhouse\windows\receipt_lines\receipt_lines-line&amp;item.png" />
+	  <None Remove="img\find\powerhouse\windows\receipt_maintenance\receipt_maintenance-window.png" />
+	  <None Remove="img\find\powerhouse\windows\receipt_search\receipt_search-owner&amp;receipt.png" />
+	  <None Remove="img\ico\archer.ico" />
+	  <None Remove="img\ico\bin.png" />
+	  <None Remove="img\ico\container.ico" />
+	  <None Remove="img\ico\delete.png" />
+	  <None Remove="img\ico\error_icon_orange.ico" />
+	  <None Remove="img\ico\excel.png" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <COMReference Include="Microsoft.Office.Interop.Excel">
+	    <WrapperTool>tlbimp</WrapperTool>
+	    <VersionMinor>9</VersionMinor>
+	    <VersionMajor>1</VersionMajor>
+	    <Guid>00020813-0000-0000-c000-000000000046</Guid>
+	    <Lcid>0</Lcid>
+	    <Isolated>false</Isolated>
+	    <EmbedInteropTypes>true</EmbedInteropTypes>
+	  </COMReference>
+	  <COMReference Include="Microsoft.Office.Interop.Outlook">
+	    <WrapperTool>tlbimp</WrapperTool>
+	    <VersionMinor>6</VersionMinor>
+	    <VersionMajor>9</VersionMajor>
+	    <Guid>00062fff-0000-0000-c000-000000000046</Guid>
+	    <Lcid>0</Lcid>
+	    <Isolated>false</Isolated>
+	    <EmbedInteropTypes>true</EmbedInteropTypes>
+	  </COMReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="audio\e_sexta_feira.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="audio\sisyphus.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="audio\the_glorious_evolution.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="audio\thinking_ordis.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="audio\viktor_nation.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="audio\welcome_operator.wav">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\defaultcfg.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\edit.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\item_search.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\activities\activities.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\activities\receipt_processing-receipt_search.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\activities\receipt_processing.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\icons\clone_item-icon.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\icons\item_cfg-icon.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\icons\item_mtn-icon.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\icons\item_status-icon.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\inquiry\inquiry-item_search.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\buttons\upper_tab\inquiry\inquiry.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\errors\item-exists.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\general\general-window_close.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_configuration\clone_item_cfg-window.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_configuration\item_cfg-window.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_maintenance\item_mtn-apparel.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_maintenance\item_mtn-apparel_activated.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_search\item_search-item.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_search\item_search-owner.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_search\item_search.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_status\item_status-contents.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\item_status\item_status-contents_activated.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\receipt_lines\receipt_lines-line&amp;item.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\receipt_maintenance\receipt_maintenance-window.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\find\powerhouse\windows\receipt_search\receipt_search-owner&amp;receipt.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\archer.ico">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\bin.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\container.ico">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\delete.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\error_icon_orange.ico">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\excel.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="img\ico\exo_icon.ico">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Emgu.CV" Version="4.11.0.5746" />
+    <PackageReference Include="Emgu.CV.Bitmap" Version="4.11.0.5746" />
+    <PackageReference Include="Emgu.CV.runtime.windows" Version="4.11.0.5746" />
+    <PackageReference Include="EPPlus" Version="8.0.7" />
+    <PackageReference Include="InputSimulatorEx" Version="2.1.1" />
+    <PackageReference Include="MimeMapping" Version="3.1.0" />
+    <PackageReference Include="PdfiumViewer" Version="2.13.0" />
+    <PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" Version="2018.4.8.256" />
+    <PackageReference Include="System.Collections.Concurrent" Version="4.3.0" />
+    <PackageReference Include="System.Runtime.Caching" Version="9.0.7" />
+    <PackageReference Include="System.Text.Json" Version="9.0.7" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\audio\IntroMessageAudioResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>IntroMessageAudioResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\audio\OperationsAudioResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OperationsAudioResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\MessageBoxIconResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MessageBoxIconResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\MessageBoxResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MessageBoxResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\powerhouse\errors\PwhErrorsResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PwhErrorsResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\powerhouse\upper_tab\PwhUpperTabBtnsResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PwhUpperTabBtnsResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\powerhouse\windows\PwhWindowsResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PwhWindowsResources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\audio\IntroMessageAudioResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>IntroMessageAudioResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\audio\OperationsAudioResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>OperationsAudioResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\MessageBoxIconResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MessageBoxIconResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\MessageBoxResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MessageBoxResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\powerhouse\errors\PwhErrorsResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PwhErrorsResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\powerhouse\upper_tab\PwhUpperTabBtnsResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PwhUpperTabBtnsResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\powerhouse\windows\PwhWindowsResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PwhWindowsResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="audio\draedon_laugh.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="audio\jarvis_ta_ai.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\file\file-export_button.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\file\file-export_save_in.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\file\file-export_save_in_documents.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\file\file_button.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\icons\adj_inv-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\icons\inv_lock-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\icons\inv_move-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\icons\new_item-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\icons\run_report-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\inquiry\inquiry-adj_inv.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\reports\reports.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\reports\reports_receipts-putaway_by_pallet.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\buttons\upper_tab\reports\reports_receipts.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\errors\data_export-success.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\errors\data_export-success_alternate.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\errors\item-cloned_success.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\errors\powerhouse_disconnect.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\adjust_inventory_search\adj_inv-contentsact.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\adjust_inventory_search\adj_inv-contentsinact.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\adjust_inventory_search\adj_inv-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\adjust_inventory_search\adj_inv-palletsact.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\adjust_inventory_search\adj_inv-palletsinact.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\item_search\item_search-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\move_split_content\move_pallet-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\move_split_content\move_split-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\order_lines\order_lines-top.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\receipt_maintenance\receipt_maintenance-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\find\powerhouse\windows\reports\receipt_putaway_by_pallet\receipt_putaway-header.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="img\ico\pin-icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="tessdata\eng.traineddata">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

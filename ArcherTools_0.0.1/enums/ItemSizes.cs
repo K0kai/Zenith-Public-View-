@@ -1,0 +1,25 @@
+﻿namespace ArcherTools_0._0._1.enums
+{
+    public enum ItemSizes
+    {
+        [StringValue("3XS")]
+        XXXS,
+        [StringValue("2XS")]
+        XXS,
+        [StringValue("1XS")]
+        XS,
+        [StringValue("S")]
+        S,
+        [StringValue("M")]
+        M,
+        [StringValue("L")]
+        L,
+        [StringValue("1XL")]
+        XL,
+        [StringValue("2XL")]
+        XXL,
+        [StringValue("3XL")]
+        XXXL,
+
+    }
+}

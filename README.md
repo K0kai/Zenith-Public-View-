@@ -1,41 +1,82 @@
 # Zenith
-This repository is merely to show my automation I made for work, however I cannot share the code as it has somewhat sensitive info. That being said, lets learn more about it
 
-## Technologies:
+Desktop automation tool I built, alone, while working in the receiving team of a 3PL logistics warehouse (Nov 2024 to Feb 2026). It drove the company's warehouse management system (PowerHouse, running over RDP) the way a person would: finding windows and fields on screen, clicking, typing and reading the results back.
 
-### [C#](https://dotnet.microsoft.com/pt-br/languages/csharp), [.NET Framework](https://dotnet.microsoft.com/pt-br/download/dotnet-framework) and [Winforms](https://learn.microsoft.com/pt-br/dotnet/desktop/winforms/overview/), [EmguCV](https://www.emgu.com/wiki/index.php?title=Main_Page) (For image search on screen), [InputSimulatorEx](https://www.nuget.org/packages/InputSimulatorEx) (To simulate typing and keyboard strokes), [EPPlus](https://www.epplussoftware.com) (For Excel file handling), [DiscordBot](https://discord.com/developers/docs/intro) (For authentication), [Tailscale VPN](https://tailscale.com) (To access my server)
+It is not a clever or innovative piece of software. The code is simple, sometimes rough, and it was written by hand at a time when AI could barely write working code. But it solved a real bottleneck: the team handled up to 20 containers a day, and the largest ones went from 2 to 3 days of manual data entry to at most one day.
 
-## What it does:
+> This is a sanitized public copy of the source code. Company data, internal addresses, people's e-mail addresses, credentials and third-party audio were removed or replaced. See [What was changed for the public copy](#what-was-changed-for-the-public-copy).
 
-Much of what it does is based on screen image identifier and locator, it takes a screenshot of the screen(s) and does a quick comparation to try and find said window/button/etc on screen, this is done with the help of the very useful EmguCV
-Once the control has been identified, it will immediately move the mouse to where it is, the inputs for mouse clicks, keyboard presses and types, are handled by the InputSimulator library, and are in the "MouseHandler" class, that as the name suggests,
-handles anything related to the mouse: clicks, moving, events, etc.
+## Screenshots
 
-Speaking of, we can't just blindly handle stuff on screen and immediately click on it right? that would cause some scary bugs and unwanted functions, which is why there is two barriers for that, first one is the DetectMouseStates() function, since we are working with the company's program that is in an RDP, the mouse states vary wildly each time you open it, which is why everytime my tool is started and ran, it will bring the RDP to front and begin to move the mouse to the corners of windows and text boxes, this will change the cursor to various other icons like for example the arrows for resizing a window. These icons hold some sort of numeric value which we can use to track whether something is being done or not, since in the cases where something is being done, your cursor will change to the default "Loading" cursor state (the spinning glowing wheel) my "Delay()" function handles that by checking if the mouse's current value state matches any of the "non loading" states it has saved before starting, and if it doesn't match, it waits for it to change before moving on, this Delay() function is called after almost every step to improve accuraccy. 
+### Login (access is granted by my own authentication server)
 
-It also has built in functions to convert CSVs to Excel, and also convert Excel to PDF, this is what it uses to generate our daily "Pallet Putaway Report" a pdf is generated programmatically with everything our team needs in the report, which in this case is the container, pallet and location.
+![Login screen](https://github.com/user-attachments/assets/782e9e19-8a54-4061-bcb5-fbe171373b7c)
 
-## Images
-### "Login" Menu:
+### Main menu after access is granted
 
-![Screenshot 2025-05-28 135855](https://github.com/user-attachments/assets/782e9e19-8a54-4061-bcb5-fbe171373b7c)
+![Main menu](https://github.com/user-attachments/assets/a80b870e-b9d2-4a41-926e-aa811d33c8dd)
 
-### After access is granted:
+## What it does
 
-![Screenshot 2025-05-28 135928](https://github.com/user-attachments/assets/a80b870e-b9d2-4a41-926e-aa811d33c8dd)
+- **Receiving:** reads a container's item list (from Excel files and e-mail attachments), then enters every item, configuration and quantity in the WMS, line by line.
+- **Container tracking:** keeps a list of containers with status, progress and releases, and sends the "done / incomplete / waiting" report e-mails through Outlook.
+- **Reports:** converts CSV exports to Excel and Excel to PDF to build the daily *Pallet Putaway Report* (container, pallet and location).
+- **Inventory and waves:** helper flows for adjustments, item configuration, wave calculation and other repetitive screens.
 
-### Receiving screen:
+## How it works
 
-![Screenshot 2025-05-28 140210](https://github.com/user-attachments/assets/a23587a8-ce74-41e2-8c1f-913868c2385d)
+**Finding things on screen.** Zenith takes a screenshot and uses template matching (EmguCV / OpenCV) to locate a window, button or text box from the small reference images in `img/find`. Then it moves the mouse there and clicks or types through InputSimulatorEx. Everything related to the mouse lives in `controllers/MouseHandler.cs`.
 
-### A container's release and items:
+**Not clicking blindly.** The WMS ran inside an RDP session, so there was no API and no reliable way to know when the program was busy. Before starting, Zenith moves the cursor over window borders and text boxes and records the cursor handle for each "idle" shape (resize arrows, text beam, and so on). After almost every step, `Delay()` waits until the current cursor matches one of those idle shapes again, which means the WMS finished loading. This simple trick is what made the automation reliable.
 
-![Screenshot 2025-05-28 140235](https://github.com/user-attachments/assets/d46df240-95b8-4ac3-9a5d-878491dcf3d0)
+**OCR.** Tesseract reads values that template matching can't, such as codes inside a field.
 
-## Video samples (TBD):
+**Access control.** The tool only runs after my own server (reached over Tailscale) approves the machine, with a session token and periodic heartbeats. This kept the tool from being copied and used without my authorization. The server lives in a separate repository.
 
-### Item Code Extraction:
-https://github.com/user-attachments/assets/8be6ba1b-1399-4d5b-ae0f-b0d883cc2300
+## Tech
 
+C# / .NET 8, Windows Forms, EmguCV (OpenCV), Tesseract OCR, InputSimulatorEx, EPPlus (Excel), PdfiumViewer, Outlook interop, a TCP/HTTPS client for my authentication server, and Tailscale for private networking.
 
+## Project layout
 
+| Folder | What is inside |
+| --- | --- |
+| `methods/powerhouse` | The automated flows: receiving, pre-receiving, inventory, locations, waves |
+| `navigation/powerhouse` | Map of WMS screens and the reference images used to find them |
+| `controllers` | Mouse movement, clicks and cursor tracking |
+| `ocr` | Tesseract wrapper |
+| `office` | Outlook e-mail profiles and Excel handling |
+| `logging` | Container reports and logs |
+| `connection`, `utilities/auth` | Client side of the authentication server |
+| `forms` | Windows Forms screens and user controls |
+
+## Building
+
+Requires Windows and the .NET 8 SDK.
+
+```
+dotnet build ZenithProject.sln
+```
+
+The server address is read from environment variables (defaults to `localhost`):
+
+| Variable | Default |
+| --- | --- |
+| `ZENITH_SERVER_HOST` | `localhost` |
+| `ZENITH_SERVER_PORT` | `5001` |
+| `ZENITH_AUTH_PORT` | `59123` |
+
+The project builds, but it only does something useful on a machine with access to that specific WMS. The reference images in `img/find` were captured on the original screens, so they won't match anything else.
+
+## What was changed for the public copy
+
+This copy is a single snapshot of the latest version, without the private repository's history.
+
+- Real e-mail addresses (coworkers, report lists and an external partner) were replaced with `example.com` placeholders.
+- The address of my private server was replaced with environment variables.
+- Reference images that contained an IP address, a client code or a test credential were removed or blanked.
+- The sound effects were clips from games and shows, so the files were replaced with silent placeholders that keep the same names.
+
+## License
+
+The code is under the Apache License 2.0 (see `LICENSE`). Some dependencies use other licenses: EmguCV is dual-licensed (GPL or commercial) and EPPlus 8 requires a license for commercial use.
