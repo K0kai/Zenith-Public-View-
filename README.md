@@ -16,6 +16,10 @@ It is not a clever or innovative piece of software. The code is simple, sometime
 
 ![Main menu](https://github.com/user-attachments/assets/a80b870e-b9d2-4a41-926e-aa811d33c8dd)
 
+### Video: item code extraction
+
+https://github.com/user-attachments/assets/8be6ba1b-1399-4d5b-ae0f-b0d883cc2300
+
 ## What it does
 
 - **Receiving:** reads a container's item list (from Excel files and e-mail attachments), then enters every item, configuration and quantity in the WMS, line by line.
